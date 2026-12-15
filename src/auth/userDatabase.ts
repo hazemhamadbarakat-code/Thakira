@@ -3,35 +3,11 @@
  * ----------------------------------------------------------------
  * Source of truth for authorized identities and their RBAC roles.
  *
- * NOTE: Credentials are embedded for the prototype demonstration
- * defined in the system specification. In production these records
- * MUST live in Lovable Cloud (Supabase) with hashed passwords and
- * a separate `user_roles` table protected by RLS.
+ * Accounts and passwords live in Supabase Auth (hashed), never in
+ * source code. This file only defines roles and their permissions.
  */
 
 export type Role = "member" | "admin";
-
-export interface UserRecord {
-  email: string;
-  password: string;
-  role: Role;
-  displayName: string;
-}
-
-export const USER_DATABASE: ReadonlyArray<UserRecord> = [
-  {
-    email: "member.thakira@gmail.com",
-    password: "MemberAccess2026",
-    role: "member",
-    displayName: "Community Member",
-  },
-  {
-    email: "admin.thakira@gmail.com",
-    password: "AdminSecure2026",
-    role: "admin",
-    displayName: "Thakira Administrator",
-  },
-];
 
 /**
  * Permission catalogue — derived from the Phase 1/2 functional model
