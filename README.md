@@ -27,6 +27,45 @@
 - **Admin panel:** user directory and roles, activity logs, maintenance and backups.
 - **Accounts:** Supabase authentication with member and admin roles, and a 3-step password recovery.
 
+## More screens
+
+| Quiz with a hint from Daleel | Admin user directory |
+|---|---|
+| ![Quiz](docs/screenshots/quiz-with-daleel.png) | ![Admin](docs/screenshots/admin-directory.png) |
+
+## Technical overview
+
+```mermaid
+flowchart LR
+    U[Browser] --> V[Vercel]
+    V --> R[React + TypeScript SPA]
+    R -->|supabase-js| A[Supabase Auth]
+    R -->|row-level security| D[(Postgres: 8 tables)]
+```
+
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS and shadcn/ui, with React Router across 24 screens.
+- **Auth and roles:** Supabase Auth with `member` and `admin` roles. A route guard sends each role to its own area, and suspended accounts are signed out immediately.
+- **Database:** 8 Postgres tables (profiles, roles, chapters, quizzes, questions, achievements, user badges, submissions), with row-level security on every table, so users can only read their own data.
+- **Automation:** a trigger creates each user's profile on sign-up, and an Edge Function seeds the demo accounts from secrets.
+- **Deployment:** Vercel, with a rewrite so every route works as a direct link.
+
+Full details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Project structure
+
+```
+src/
+  pages/          24 screens (journey, archive, quiz, Daleel, contribute, admin…)
+  components/     App shell, navigation, shared UI (shadcn/ui)
+  auth/           AuthContext, ProtectedRoute, roles and permissions
+  hooks/          Data hooks for chapters and quizzes
+  integrations/   Supabase client and generated types
+supabase/
+  migrations/     Tables, enums, triggers, row-level security
+  functions/      seed-known-accounts Edge Function
+docs/             Architecture notes and screenshots
+```
+
 ## My role
 
 Software Engineering course project at the University of Sharjah, built by a student team.
