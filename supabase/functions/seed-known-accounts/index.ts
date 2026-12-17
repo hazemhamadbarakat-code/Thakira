@@ -1,5 +1,6 @@
 // One-shot seeder: creates the two demo accounts (member + admin) with known
-// credentials, marks them Active, and assigns admin role to the admin profile.
+// credentials (set DEMO_MEMBER_PASSWORD / DEMO_ADMIN_PASSWORD as function
+// secrets), marks them Active, and assigns admin role to the admin profile.
 // Idempotent: re-running upserts cleanly. Public, no auth required, but only
 // inserts the two specific allowed emails.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
@@ -12,13 +13,13 @@ const corsHeaders = {
 const ACCOUNTS = [
   {
     email: "member.thakira@gmail.com",
-    password: "MemberAccess2026",
+    password: Deno.env.get("DEMO_MEMBER_PASSWORD") ?? "",
     display_name: "Community Member",
     is_admin: false,
   },
   {
     email: "admin.thakira@gmail.com",
-    password: "AdminSecure2026",
+    password: Deno.env.get("DEMO_ADMIN_PASSWORD") ?? "",
     display_name: "Thakira Administrator",
     is_admin: true,
   },
