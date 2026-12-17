@@ -18,6 +18,10 @@
 |---|---|---|---|
 | ![Daleel](docs/screenshots/daleel-in-story.png) | ![Timeline](docs/screenshots/historical-timeline.png) | ![Profile](docs/screenshots/master-storyteller.png) | ![Collection](docs/screenshots/award-collection.png) |
 
+## The idea
+
+Thakira (Arabic for "memory") turns Palestinian history, traditions, villages and personal stories into a guided journey of chapters. Users unlock chapters and badges as they learn, ask Daleel for context, and add their own family stories, which are reviewed before they are published so the archive stays accurate.
+
 ## What it does
 
 - **Heritage archive and journey:** stories and artifacts arranged on a historical timeline (1936, 1948, 1967…).
@@ -51,6 +55,16 @@ flowchart LR
 
 Full details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## System design (UML)
+
+The team designed the full system before building it: use cases for 5 user roles, a 3-layer architecture with a centralized and an on-chain database, a class diagram, sequence diagrams and state charts.
+
+| Layered architecture | Community member state chart |
+|---|---|
+| ![Architecture](docs/uml/layered-architecture.jpg) | ![State chart](docs/uml/state-community-member.png) |
+
+All diagrams: [docs/uml](docs/uml/README.md).
+
 ## Project structure
 
 ```
@@ -68,10 +82,12 @@ docs/             Architecture notes and screenshots
 
 ## My role
 
-Software Engineering course project at the University of Sharjah, built by a student team.
+Software Engineering course project at the University of Sharjah, built by the 6-person BugBusters team.
 
-- **Hazem Hamad:** built the frontend (login and password recovery, admin panel, quizzes, heritage archive, contribution flow) and connected Supabase authentication.
+- **Hazem Hamad (team leader):** led the team, co-designed the UML state charts, led the user interface design, and built the frontend (login and password recovery, admin panel, quizzes, heritage archive, contribution flow) and connected Supabase authentication.
 - With a teammate, co-developed a Flutter (Dart) mobile port.
+
+Team: Hazem Hamad, Rashed Ali Al Falasi, Abdulaziz Alzoubi, Abdullah Ishtiaq Khan, Ammar Majed, Muhammed Adnan.
 
 Prototyped with [Lovable](https://lovable.dev) (AI-assisted), then refined by hand.
 
